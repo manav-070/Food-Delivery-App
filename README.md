@@ -1,101 +1,142 @@
 # Food Delivery App
 
-A full-stack food ordering platform built with a Node.js/Express backend and a React/Vite frontend. The app supports users, shop owners, item management, carts, checkout, and order tracking.
+> A full-stack food ordering platform for customers, shop owners, and delivery workflows.
 
-## Features
+Food Delivery App is a React + Vite frontend backed by a Node.js/Express API. It includes user authentication, shop management, item management, cart and checkout flows, and order tracking for both users and owners.
 
-- User authentication with sign in, sign up, and password reset flows
+## Highlights
+
 - Browse food items and shops by city
-- Search and filter food items
-- Cart and checkout flow for customers
-- Owner dashboard for managing shops, items, and pending orders
-- Order status tracking for users and owners
-- Image uploads and cloud storage support
+- Search and filter items quickly
+- Create, edit, and manage shops and food items
+- Add items to cart and complete checkout
+- Track pending orders for users and owners
+- Upload and serve item images
+- Keep user sessions through cookies and JWT-based auth
+- Store and manage app data with MongoDB
 
 ## Tech Stack
 
 - Backend: Node.js, Express, MongoDB, Mongoose
-- Frontend: React, Vite, Redux Toolkit, Tailwind CSS
-- Integrations: Cloudinary, Razorpay, Nodemailer, Firebase, Multer
+- Frontend: React, Vite, Redux Toolkit, React Router
+- Styling: Tailwind CSS
+- Integrations: Cloudinary, Razorpay, Nodemailer, Multer
 
-## Project Structure
+## Project Layout
 
-- `Backend/` - Express API, database models, controllers, routes, and utilities
-- `Frontend/` - React application, pages, components, hooks, and Redux store
+```text
+Food-Delivery Project/
+├── Backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── scripts/
+│   └── utils/
+└── Frontend/
+    ├── src/
+    │   ├── components/
+    │   ├── hookes/
+    │   ├── pages/
+    │   └── redux/
+    └── public/
+```
 
-## Prerequisites
+## Screens In The App
+
+- Home page with city-based browsing and search
+- Sign in, sign up, and forgot password pages
+- Customer checkout and order history
+- Owner dashboard for adding items and checking pending orders
+- Item edit screen for updating food details
+
+## Getting Started
+
+### Prerequisites
 
 - Node.js 18 or newer
+- npm
 - MongoDB connection string
-- Cloudinary credentials
-- Razorpay credentials
-- Email configuration for password reset and notifications
+- Cloudinary account for image uploads
+- Razorpay account if you want payments enabled
 
-## Setup
-
-### 1. Clone the repository
+### Clone The Repo
 
 ```bash
 git clone https://github.com/manav-070/Food-Delivery-App.git
 cd Food-Delivery-App
 ```
 
-### 2. Install backend dependencies
+### Install Dependencies
+
+Install backend packages:
 
 ```bash
 cd Backend
 npm install
 ```
 
-### 3. Install frontend dependencies
+Install frontend packages:
 
 ```bash
 cd ../Frontend
 npm install
 ```
 
-### 4. Configure environment variables
+### Configure Environment Variables
 
-Create your backend `.env` file with the required keys for MongoDB, Cloudinary, Razorpay, email, and JWT secrets.
+Create a backend `.env` file with the values required by your database, auth, email, payment, and image upload services.
 
-## Running the App
+## Run The App
 
-### Backend
+Start the backend:
 
 ```bash
 cd Backend
 npm run dev
 ```
 
-The backend runs on port `5000` by default.
-
-### Frontend
+Start the frontend:
 
 ```bash
 cd Frontend
 npm run dev
 ```
 
-The frontend runs on the Vite dev server, usually on `http://localhost:5173`.
+By default, Vite runs on `http://localhost:5173`. The backend uses the port defined in `Backend/index.js` through `PORT`, or `5000` if no environment variable is set.
 
-## Available Frontend Routes
+## Available Routes
 
-- `/` - Home page
+- `/` - Home
 - `/signin` - Sign in
 - `/signup` - Sign up
-- `/forgetpass` - Password reset
-- `/add-item` - Add a food item
-- `/create-edit` - Create or edit a shop
-- `/edit-item/:itemId` - Edit an item
-- `/pending-order` - Pending orders view
+- `/forgetpass` - Reset password
+- `/add-item` - Add food item
+- `/create-edit` - Create or edit shop
+- `/edit-item/:itemId` - Edit item details
+- `/pending-order` - Pending orders for users and owners
 - `/checkout` - Checkout page
+
+## Available Scripts
+
+### Backend
+
+- `npm run dev` - Start the Express server with Nodemon
+
+### Frontend
+
+- `npm run dev` - Start the Vite dev server
+- `npm run build` - Build the production bundle
+- `npm run preview` - Preview the production build
+- `npm run lint` - Run ESLint
 
 ## Notes
 
-- The repository includes both the backend API and the frontend client.
 - Keep secrets out of version control by using local `.env` files.
-- If you change the backend URL or ports, update the frontend API base configuration accordingly.
+- The project uses cookies for auth, so browser credentials need to be allowed in requests.
+- If you change backend or frontend ports, update the matching API URL in the React app.
 
 ## License
 
-No license has been added yet. Add one if you want the project to be public and reusable.
+No license has been added yet. Add one if you want the project to be reusable by others.
