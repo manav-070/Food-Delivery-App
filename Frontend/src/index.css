@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+body {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  color: #1f2937;
+  background-color: #fff9f6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hide-scrollbar {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+	display: none;
+}

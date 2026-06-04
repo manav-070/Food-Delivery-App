@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+*.log
+Backend/node_modules/
+Frontend/node_modules/
+Backend/cookies.txt
+Frontend/.env
+Frontend/.env.*
+Backend/.env
+Backend/.env.*
+.DS_Store
