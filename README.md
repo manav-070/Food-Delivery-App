@@ -127,16 +127,8 @@ By default, Vite runs on `http://localhost:5173`. The backend uses the port defi
 ### Frontend
 
 - `npm run dev` - Start the Vite dev server
-- `npm run build` - Build the production bundle
-- `npm run preview` - Preview the production build
-- `npm run lint` - Run ESLint
 
-## Notes
 
-- Keep secrets out of version control by using local `.env` files.
-- The project uses cookies for auth, so browser credentials need to be allowed in requests.
-- If you change backend or frontend ports, update the matching API URL in the React app.
 
-## License
 
-No license has been added yet. Add one if you want the project to be reusable by others.
+
