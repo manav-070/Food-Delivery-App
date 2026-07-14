@@ -1,134 +1,143 @@
-# Food Delivery App
+# Bingo Food Delivery Application
 
-> A full-stack food ordering platform for customers, shop owners, and delivery workflows.
+A full-stack, premium online food ordering and delivery management system. This application supports complete workflows for **Customers** (browsing, checkout, Leaflet tracking, ratings), **Shop Owners** (shop setup, menu management, order fulfillment), and **Delivery Riders** (navigation routes, distance-based payout calculation, secure OTP verification).
 
-Food Delivery App is a React + Vite frontend backed by a Node.js/Express API. It includes user authentication, shop management, item management, cart and checkout flows, and order tracking for both users and owners.
+---
 
-## Highlights
+## 🚀 Key Features
 
-- Browse food items and shops by city
-- Search and filter items quickly
-- Create, edit, and manage shops and food items
-- Add items to cart and complete checkout
-- Track pending orders for users and owners
-- Upload and serve item images
-- Keep user sessions through cookies and JWT-based auth
-- Store and manage app data with MongoDB
+### 1. Customer Workflow
+- **City-Based Browsing**: Browse restaurants and menus matching the user's geolocated or selected city.
+- **Advanced Search & Filters**: Search food items or categories dynamically with instant feedback.
+- **Cart & Checkout**: Unified shopping cart with real-time subtotal updates. Checkout support for **Cash on Delivery (COD)** and **Online Payments (Razorpay)**.
+- **Live Order Tracking**: Interactive Leaflet maps show the customer their delivery point (🏠), the restaurant (🏪), and the rider's real-time position (🚴) connected by route lines.
+- **OTP Verification**: A secure 4-digit delivery validation code is displayed for active orders.
+- **Ratings & Reviews**: Leave star ratings and feedback text for completed orders, which updates the shop's average rating shown publicly on cards and pages.
 
-## Tech Stack
+### 2. Shop Owner Portal
+- **Shop Management**: Set up a custom restaurant profile, upload logo images (served via Cloudinary), and define address coordinates.
+- **Menu Management**: List, update, and remove food items dynamically with price, category, and image settings.
+- **Fulfillment Dashboard**: Real-time incoming orders queue to track kitchen status transitions: `Pending` ➡️ `Preparing` ➡️ `Out for Delivery`.
 
-- Backend: Node.js, Express, MongoDB, Mongoose
-- Frontend: React, Vite, Redux Toolkit, React Router
-- Styling: Tailwind CSS
-- Integrations: Cloudinary, Razorpay, Nodemailer, Multer
+### 3. Delivery Rider Portal
+- **Available Assignments**: View nearby orders waiting for pick up, with simulated distances (km) and earnings estimates.
+- **Route Tracking**: Custom Leaflet navigation maps displaying restaurant pickup pins, customer destination pins, connecting paths, and the rider's current coordinates.
+- **Delivery OTP Validation**: Enter the customer's 4-digit code to securely confirm delivery.
+- **Daily Earnings Tracker**: View wallet balance and completed count. **Auto-resets at 12:00 AM (Midnight)** daily.
 
-## Project Layout
+---
+
+## 🛠️ Technology Stack
+
+- **Frontend**: React (Vite), Redux Toolkit (State Management), Tailwind CSS v4, React Router, Leaflet (Interactive Maps), React Icons, React Spinners.
+- **Backend**: Node.js, Express, MongoDB (Odm).
+- **Authentication**: JWT sessions stored securely in HttpOnly browser cookies, plus Firebase Google Authentication integration.
+- **Integrations**: Cloudinary (Media storage), Razorpay (Payment Gateway SDK), Nodemailer (OTP / transaction mails).
+
+---
+
+## 📂 Project Architecture
 
 ```text
 Food-Delivery Project/
 ├── Backend/
-│   ├── config/
-│   ├── controllers/
-│   ├── middlewares/
-│   ├── models/
-│   ├── routes/
-│   ├── scripts/
-│   └── utils/
+│   ├── config/          # Database connection & Razorpay client configuration
+│   ├── controllers/     # Authentication, shop, item, and order route controllers
+│   ├── middlewares/     # JWT authentication parser (isAuth)
+│   ├── models/          # Mongoose Schemas (User, Shop, Item, Order)
+│   ├── routes/          # Express route definitions
+│   └── utils/           # Cloudinary uploader helpers
 └── Frontend/
-    ├── src/
-    │   ├── components/
-    │   ├── hookes/
-    │   ├── pages/
-    │   └── redux/
-    └── public/
+    ├── public/          # Static assets & placeholder images
+    └── src/
+        ├── components/  # Navbars, user / owner cards, dashboards, and modal portals
+        ├── hookes/      # Custom React hooks (city detection, session checks)
+        ├── pages/       # Signin, Signup, Checkout, and Shop Setup templates
+        └── redux/       # Redux Toolkit store, user slice, and order tracking slice
 ```
 
-## Screens In The App
+---
 
-- Home page with city-based browsing and search
-- Sign in, sign up, and forgot password pages
-- Customer checkout and order history
-- Owner dashboard for adding items and checking pending orders
-- Item edit screen for updating food details
-
-## Getting Started
+## ⚙️ Getting Started
 
 ### Prerequisites
+- Node.js (v18.0.0 or higher)
+- npm or yarn
+- MongoDB Database Instance
+- Cloudinary Storage Account
+- Razorpay API Test Keys
 
-- Node.js 18 or newer
-- npm
-- MongoDB connection string
-- Cloudinary account for image uploads
-- Razorpay account if you want payments enabled
-
-### Clone The Repo
-
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/manav-070/Food-Delivery-App.git
 cd Food-Delivery-App
 ```
 
-### Install Dependencies
+### 2. Configure Environment Variables
+Create a `.env` file in the `Backend` directory:
+```env
+PORT=8000
+MONGODB_URL="your-mongodb-connection-string"
+JWT_SECRET="your-jwt-signing-secret"
+EMAIL="your-smtp-email@gmail.com"
+APP_PASS="your-smtp-app-password"
+CLOUD_NAME="your-cloudinary-name"
+CLOUD_APIKEY="your-cloudinary-key"
+CLOUD_APISECRET="your-cloudinary-secret"
+```
 
-Install backend packages:
+### 3. Install Dependencies & Start the Servers
 
+**Start the Backend API Server:**
 ```bash
 cd Backend
 npm install
+npm run dev
 ```
+*The server will initialize on `http://localhost:8000` (or the configured `PORT`).*
 
-Install frontend packages:
-
+**Start the Frontend Dev Server:**
 ```bash
 cd ../Frontend
 npm install
-```
-
-### Configure Environment Variables
-
-Create a backend `.env` file with the values required by your database, auth, email, payment, and image upload services.
-
-## Run The App
-
-Start the backend:
-
-```bash
-cd Backend
 npm run dev
 ```
+*Vite will boot the client app on `http://localhost:5173`.*
 
-Start the frontend:
+---
 
-```bash
-cd Frontend
-npm run dev
-```
+## 🔌 API Endpoints Summary
 
-By default, Vite runs on `http://localhost:5173`. The backend uses the port defined in `Backend/index.js` through `PORT`, or `5000` if no environment variable is set.
+### Authentication (`/api/auth`)
+- `POST /signup` - Register a new account (Customer, Owner, Rider).
+- `POST /signin` - Log into an account and set cookies.
+- `GET /signout` - Clear session tokens.
+- `POST /googleauth` - Firebase OAuth token verification.
+- `POST /send-otp` / `POST /verify` / `POST /reset-pass` - Password recovery flow.
 
-## Available Routes
+### Shop Management (`/api/shop`)
+- `POST /create-edit` - Initialize or modify restaurant settings (Multipart/Form-Data image uploads).
+- `GET /get-my` - Retrieve own shop profile details.
+- `GET /get-by-city/:city` - List open restaurants in a specific city.
 
-- `/` - Home
-- `/signin` - Sign in
-- `/signup` - Sign up
-- `/forgetpass` - Reset password
-- `/add-item` - Add food item
-- `/create-edit` - Create or edit shop
-- `/edit-item/:itemId` - Edit item details
-- `/pending-order` - Pending orders for users and owners
-- `/checkout` - Checkout page
+### Menu Items (`/api/item`)
+- `POST /create` - List a new menu item.
+- `PUT /edit/:itemId` - Update item description, image, or pricing.
+- `DELETE /delete/:itemId` - Delete item from list.
+- `GET /get-by-city/:city` - Query matching food choices in a user's location.
 
-## Available Scripts
+### Orders & Tracking (`/api/order`)
+- `POST /create` - Create checkout orders (generates payment context & delivery OTP).
+- `POST /verify-payment/:orderId` - Validate Razorpay signature.
+- `GET /get-my` - Customer order tracking history.
+- `GET /get-shop` - Shop owner order incoming pipeline.
+- `PUT /update-status/:orderId` - Shift order state (Pending ➡️ Preparing ➡️ Out for Delivery).
+- `PUT /rate/:orderId` - Submit customer star score and reviews.
 
-### Backend
-
-- `npm run dev` - Start the Express server with Nodemon
-
-### Frontend
-
-- `npm run dev` - Start the Vite dev server
-
-
-
-
-
+### Rider Deliveries (`/api/order`)
+- `GET /available-deliveries` - Query orders ready for pickup.
+- `GET /my-deliveries` - Active rider assignments list.
+- `PUT /accept-delivery/:orderId` - Assign rider to a delivery queue.
+- `PUT /complete-delivery/:orderId` - Finalize delivery (requires providing client OTP).
+- `PUT /update-rider-location/:orderId` - Update live latitude/longitude.
+- `GET /today-earnings` - Query daily rider payout details.
