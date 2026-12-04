@@ -6,7 +6,9 @@ const cleanEnvValue = (value) => (value || '').replace(/['"]/g, '').trim()
 let isCloudinaryDisabled = false
 
 const uploadOnCloudnary = async (file) => {
-    const fallbackUrl = `http://localhost:${process.env.PORT || 8000}/public/${path.basename(file)}`
+    const baseUrl = cleanEnvValue(process.env.RENDER_EXTERNAL_URL) ||
+        `http://localhost:${process.env.PORT || 8000}`
+    const fallbackUrl = `${baseUrl.replace(/\/+$/, '')}/public/${encodeURIComponent(path.basename(file))}`
 
     if (isCloudinaryDisabled) {
         return fallbackUrl

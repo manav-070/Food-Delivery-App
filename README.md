@@ -86,7 +86,9 @@ CLOUD_APIKEY="your-cloudinary-key"
 CLOUD_APISECRET="your-cloudinary-secret"
 ```
 
-For deployment, set `NODE_ENV=production` and `FRONTEND_URL` to the deployed frontend's origin (for example, `https://your-frontend.vercel.app`). The hosting provider supplies `PORT`; locally, the backend defaults to port `8000`.
+For Render, set the backend root directory to `Backend`, use `npm ci` as the build command, and `npm start` as the start command. Render supplies `PORT`. Set `NODE_ENV=production` and `FRONTEND_URL` to the deployed frontend origin; multiple origins can be comma-separated.
+
+The backend uses `MONGODB_URL` and `JWT_SECRET`. Cloudinary uploads use `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` (the legacy `CLOUD_NAME`, `CLOUD_APIKEY`, and `CLOUD_APISECRET` names are also supported). OTP email requires `EMAIL` and `APP_PASS`. Online payments require `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`; without them, COD remains available.
 
 For the frontend, create `Frontend/.env`:
 ```env
@@ -94,7 +96,7 @@ VITE_API_URL="http://localhost:8000"
 VITE_FIREBASE_APIKEY="your-firebase-web-api-key"
 ```
 
-For deployment, set `VITE_API_URL` to the deployed backend URL. Google sign-in requires the Firebase web API key. Other authentication methods use the backend API. Location lookup uses the backend's OpenStreetMap reverse-geocoding endpoint and does not require a frontend geocoding API key.
+For deployment, set `VITE_API_URL` to the Render backend URL and `VITE_FIREBASE_APIKEY` for Google sign-in. Other authentication methods use the backend API. Location lookup uses the backend's OpenStreetMap reverse-geocoding endpoint and does not require a frontend geocoding API key.
 
 ### 3. Install Dependencies & Start the Servers
 

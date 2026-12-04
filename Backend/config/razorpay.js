@@ -1,6 +1,20 @@
 import Razorpay from 'razorpay';
 
-export const razorpay = new Razorpay({
-    key_id: 'rzp_test_SxY9OQohAD9lU1',
-    key_secret: 'Yt93ReYNCTSCC7v800gtLA3e'
-});
+let cachedConfig;
+
+export const getRazorpayConfig = () => {
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+
+    if (!keyId || !keySecret) return null;
+
+    if (!cachedConfig || cachedConfig.keyId !== keyId || cachedConfig.keySecret !== keySecret) {
+        cachedConfig = {
+            keyId,
+            keySecret,
+            client: new Razorpay({ key_id: keyId, key_secret: keySecret })
+        };
+    }
+
+    return cachedConfig;
+};

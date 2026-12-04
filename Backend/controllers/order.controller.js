@@ -1,6 +1,6 @@
 import Order from '../models/order.model.js';
 import Shop from '../models/shop.model.js';
-import { razorpay } from '../config/razorpay.js';
+import { getRazorpayConfig } from '../config/razorpay.js';
 import crypto from 'crypto';
 
 export const createOrder = async (req, res) => {
@@ -31,8 +31,13 @@ export const createOrder = async (req, res) => {
         let razorpayOrderDetails = null;
 
         if (paymentMethod === 'Online') {
+            const razorpayConfig = getRazorpayConfig();
+            if (!razorpayConfig) {
+                return res.status(503).json({ message: "Online payments are not configured." });
+            }
+
             try {
-                const razorpayOrder = await razorpay.orders.create({
+                const razorpayOrder = await razorpayConfig.client.orders.create({
                     amount: Math.round(totalAmount * 100), // in paise
                     currency: "INR",
                     receipt: `receipt_order_${Date.now()}`
@@ -40,7 +45,7 @@ export const createOrder = async (req, res) => {
                 razorpayOrderDetails = {
                     id: razorpayOrder.id,
                     amount: razorpayOrder.amount,
-                    key: 'rzp_test_SxY9OQohAD9lU1'
+                    key: razorpayConfig.keyId
                 };
             } catch (rzpErr) {
                 return res.status(500).json({ message: `Razorpay order creation error: ${rzpErr.message}` });
@@ -434,12 +439,17 @@ export const getTodayEarnings = async (req, res) => {
 
 export const verifyPayment = async (req, res) => {
     try {
+        const razorpayConfig = getRazorpayConfig();
+        if (!razorpayConfig) {
+            return res.status(503).json({ message: "Online payments are not configured." });
+        }
+
         const { orderId } = req.params;
         const { razorpay_payment_id, razorpay_order_id, razorpay_signature } = req.body;
 
         const body = razorpay_order_id + "|" + razorpay_payment_id;
         const expectedSignature = crypto
-            .createHmac("sha256", "Yt93ReYNCTSCC7v800gtLA3e")
+            .createHmac("sha256", razorpayConfig.keySecret)
             .update(body.toString())
             .digest("hex");
 
