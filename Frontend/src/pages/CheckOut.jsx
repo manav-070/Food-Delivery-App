@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { serverUrl } from '../App';
+import { serverUrl } from '../config';
 import { clearCart } from '../redux/userSlice';
 import { addOrder } from '../redux/orderSlice';
 import { FaArrowLeft, FaLocationDot } from 'react-icons/fa6';

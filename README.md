@@ -61,7 +61,7 @@ Food-Delivery Project/
 ## ⚙️ Getting Started
 
 ### Prerequisites
-- Node.js (v18.0.0 or higher)
+- Node.js (v22.12.0 or higher)
 - npm or yarn
 - MongoDB Database Instance
 - Cloudinary Storage Account
@@ -85,6 +85,16 @@ CLOUD_NAME="your-cloudinary-name"
 CLOUD_APIKEY="your-cloudinary-key"
 CLOUD_APISECRET="your-cloudinary-secret"
 ```
+
+For deployment, set `NODE_ENV=production` and `FRONTEND_URL` to the deployed frontend's origin (for example, `https://your-frontend.vercel.app`). The hosting provider supplies `PORT`; locally, the backend defaults to port `8000`.
+
+For the frontend, create `Frontend/.env`:
+```env
+VITE_API_URL="http://localhost:8000"
+VITE_FIREBASE_APIKEY="your-firebase-web-api-key"
+```
+
+For deployment, set `VITE_API_URL` to the deployed backend URL. Google sign-in requires the Firebase web API key. Other authentication methods use the backend API. Location lookup uses the backend's OpenStreetMap reverse-geocoding endpoint and does not require a frontend geocoding API key.
 
 ### 3. Install Dependencies & Start the Servers
 

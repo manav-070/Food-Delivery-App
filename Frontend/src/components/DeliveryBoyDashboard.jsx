@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
-import { serverUrl } from '../App';
+import { serverUrl } from '../config';
 import { FaLocationDot, FaUser, FaCircleInfo, FaCheck, FaXmark, FaWallet, FaArrowRightFromBracket } from 'react-icons/fa6';
 import { MdDeliveryDining, MdOutlineReceiptLong } from 'react-icons/md';
 import { useSelector, useDispatch } from 'react-redux';
@@ -304,19 +304,6 @@ const DeliveryBoyDashboard = () => {
             fetchMyDeliveries(false);
         } catch (err) {
             alert(err?.response?.data?.message || 'Failed to accept order.');
-        }
-    };
-
-    const handleRelease = async (orderId) => {
-        if (!window.confirm("Are you sure you want to release this delivery back to the pool?")) return;
-        try {
-            await axios.put(`${serverUrl}/api/order/release-delivery/${orderId}`, {}, {
-                withCredentials: true
-            });
-            fetchAvailable(false);
-            fetchMyDeliveries(false);
-        } catch (err) {
-            alert(err?.response?.data?.message || 'Failed to release order.');
         }
     };
 

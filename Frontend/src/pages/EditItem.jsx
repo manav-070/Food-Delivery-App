@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setShopData } from '../redux/ownerSlice';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
-import { serverUrl } from '../App';
+import { serverUrl } from '../config';
 import { ClipLoader } from 'react-spinners'
 
 const CATEGORIES = [

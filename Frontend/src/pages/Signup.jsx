@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { IoMdEye, IoMdEyeOff } from "react-icons/io";
 import { FcGoogle } from "react-icons/fc";
 import axios from 'axios'
-import { serverUrl } from '../App.jsx'
+import { serverUrl } from '../config.js'
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from '../../firebase.js';
 import { ClipLoader } from 'react-spinners'
@@ -11,9 +11,6 @@ import { useDispatch } from 'react-redux';
 import { setUserData } from '../redux/userSlice.js';
 
 function Signup() {
-    const priamaryColor = "#ff4d2d";
-    const bgColor = "#fff9f6";
-    const borderColor = "#ddd";
     const [showpass, setShowpass] = useState(false)
     const [role, setRole] = useState('user')
     const navigate = useNavigate();
@@ -44,12 +41,15 @@ function Signup() {
         if (!mobile) {
             return setErr("Mobile no. required.")
         }
-        const provider = new GoogleAuthProvider();
-        const result = await signInWithPopup(auth, provider);
-        console.log(result.user.displayName);
-        setErr("");
 
         try {
+            if (!auth) {
+                setErr("Google sign-in is unavailable. Configure VITE_FIREBASE_APIKEY to enable it.")
+                return
+            }
+
+            const provider = new GoogleAuthProvider();
+            const result = await signInWithPopup(auth, provider);
             const { data } = await axios.post(`${serverUrl}/api/auth/googleauth`, {
                 fullName: result.user.displayName,
                 email: result.user.email,
@@ -59,7 +59,7 @@ function Signup() {
 
              dispatch(setUserData(data))
         } catch (error) {
-            console.log(error)
+            setErr(error?.response?.data?.message || error?.message || "Google sign-up failed.")
         }
     }
 

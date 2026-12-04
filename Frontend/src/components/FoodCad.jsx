@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { BsCart } from 'react-icons/bs'
 import { FaMinus, FaPlus, FaStar } from 'react-icons/fa6'
 import { FaLeaf } from "react-icons/fa";
@@ -7,21 +7,13 @@ import { addItem, updateCartQuantity, removeItem } from '../redux/userSlice';
 import { GiChickenLeg } from "react-icons/gi";
 
 
-const FoodCad = ({ data, onAddToCart }) => {
+const FoodCad = ({ data }) => {
     const dispatch = useDispatch()
     const cartItems = useSelector((state) => state.user?.cartItems || [])
     const cartItem = cartItems.find(item => item.id === data._id)
     const isInCart = !!cartItem
 
-    const [quantity, setQuantity] = useState(0)
-
-    useEffect(() => {
-        if (cartItem) {
-            setQuantity(cartItem.quantity)
-        } else {
-            setQuantity(0)
-        }
-    }, [cartItem?.quantity])
+    const [quantity, setQuantity] = useState(cartItem?.quantity ?? 0)
 
     const imageSrc = data?.image?.secure_url || data?.image || '/placeholder.png'
     const foodType = (data?.foodType || '').toLowerCase()

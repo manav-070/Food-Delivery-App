@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { FaUtensils } from "react-icons/fa6";
 import { useDispatch, useSelector } from 'react-redux';
 import { setShopData } from '../redux/ownerSlice';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { serverUrl } from '../App';
+import { serverUrl } from '../config';
 
 const CreateEditShop = () => {
 
@@ -12,33 +12,24 @@ const CreateEditShop = () => {
     const navigate = useNavigate()
     const { shopData } = useSelector(state => state.owner);
     
-    const [name, setName] = useState('');
+    const [name, setName] = useState(null);
     const [image, setImage] = useState(null);
-    const [address, setAddress] = useState('');
-    const [city, setCity] = useState('');
-    const [state, setState] = useState('');
+    const [address, setAddress] = useState(null);
+    const [city, setCity] = useState(null);
+    const [state, setState] = useState(null);
     const [err, setErr] = useState('');
-
-    useEffect(() => {
-        if (shopData) {
-            setName(shopData.name || '');
-            setAddress(shopData.address || '');
-            setCity(shopData.city || '');
-            setState(shopData.state || '');
-        }
-    }, [shopData]);
 
     const handleCreateShop = async (e) => {
         e.preventDefault();
         try {
             const formData = new FormData();
-            formData.append('name', name);
+            formData.append('name', name ?? shopData?.name ?? '');
             if (image) {
                 formData.append('image', image);
             }
-            formData.append('address', address);
-            formData.append('city', city);
-            formData.append('state', state);
+            formData.append('address', address ?? shopData?.address ?? '');
+            formData.append('city', city ?? shopData?.city ?? '');
+            formData.append('state', state ?? shopData?.state ?? '');
 
             const result = await axios.post(`${serverUrl}/api/shop/create-edit`, formData, { 
                 withCredentials: true,
@@ -79,7 +70,7 @@ const CreateEditShop = () => {
                                 id="name" 
                                 name="name" 
                                 placeholder="Enter shop name" 
-                                value={name}
+                                value={name ?? shopData?.name ?? ''}
                                 onChange={(e) => setName(e.target.value)}
                                 className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-gray-750 focus:bg-white focus:border-[#ff4d2d] focus:ring-4 focus:ring-[#ff4d2d]/10 transition-all duration-200 outline-none" 
                                 required 
@@ -116,7 +107,7 @@ const CreateEditShop = () => {
                                 id="address" 
                                 name="address" 
                                 placeholder="Enter address" 
-                                value={address}
+                                value={address ?? shopData?.address ?? ''}
                                 onChange={(e) => setAddress(e.target.value)}
                                 className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-gray-750 focus:bg-white focus:border-[#ff4d2d] focus:ring-4 focus:ring-[#ff4d2d]/10 transition-all duration-200 outline-none" 
                                 required 
@@ -130,7 +121,7 @@ const CreateEditShop = () => {
                                 id="city" 
                                 name="city" 
                                 placeholder="Enter city name" 
-                                value={city}
+                                value={city ?? shopData?.city ?? ''}
                                 onChange={(e) => setCity(e.target.value)}
                                 className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-gray-750 focus:bg-white focus:border-[#ff4d2d] focus:ring-4 focus:ring-[#ff4d2d]/10 transition-all duration-200 outline-none" 
                                 required 
@@ -144,7 +135,7 @@ const CreateEditShop = () => {
                                 id="state" 
                                 name="state" 
                                 placeholder="Enter state name" 
-                                value={state}
+                                value={state ?? shopData?.state ?? ''}
                                 onChange={(e) => setState(e.target.value)}
                                 className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-gray-750 focus:bg-white focus:border-[#ff4d2d] focus:ring-4 focus:ring-[#ff4d2d]/10 transition-all duration-200 outline-none" 
                                 required 

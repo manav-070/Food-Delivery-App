@@ -5,7 +5,7 @@ import { IoIosSearch } from "react-icons/io";
 import { BsCart } from "react-icons/bs";
 import { RxCross2 } from "react-icons/rx";
 import axios from 'axios';
-import { serverUrl } from '../App';
+import { serverUrl } from '../config';
 import { setUserData } from '../redux/userSlice';
 import { FaPlus } from "react-icons/fa6";
 import { MdOutlineReceiptLong } from "react-icons/md";
@@ -73,7 +73,7 @@ const Nav = ({ searchQuery, setSearchQuery, onSuggestionSelect }) => {
                     <div className="flex items-center w-[35%] overflow-hidden gap-2 border-r border-gray-200 pr-2">
                         <FaLocationDot className="text-[#ff4d2d]" size={16} />
                         <div className="truncate text-xs font-semibold text-gray-500" >
-                            {city}
+                            {city || 'Locating...'}
                         </div>
                     </div>
                     <div className="flex items-center flex-1">
@@ -130,7 +130,7 @@ const Nav = ({ searchQuery, setSearchQuery, onSuggestionSelect }) => {
                     <div className="flex items-center w-[30%] overflow-hidden gap-2 border-r border-gray-200 pr-2">
                         <FaLocationDot className="text-[#ff4d2d]" size={16} />
                         <div className="truncate text-xs font-bold text-gray-500" >
-                            {city}
+                            {city || 'Locating...'}
                         </div>
                     </div>
                     <div className="flex items-center flex-1">

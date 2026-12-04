@@ -12,10 +12,20 @@ import orderRouter from './routes/order.router.js';
 
 
 const app = express();
-const port = process.env.PORT || 5000;
+const PORT = process.env.PORT || 8000;
+const frontendOrigin = process.env.FRONTEND_URL?.replace(/\/+$/, '');
+const allowedOrigins = [frontendOrigin].filter(Boolean);
+
+if (process.env.NODE_ENV === 'production' && !frontendOrigin) {
+    throw new Error('FRONTEND_URL must be configured in production.');
+}
+
+if (process.env.NODE_ENV !== 'production') {
+    allowedOrigins.push("http://localhost:5173", "http://localhost:5174");
+}
 
 app.use(cors({
-    origin: ["http://localhost:5173", "http://localhost:5174"],
+    origin: allowedOrigins,
     credentials: true,
 }))
 app.use(express.json())
@@ -27,7 +37,7 @@ app.use("/api/shop", shopRouter)
 app.use("/api/item", itemRouter)
 app.use("/api/order", orderRouter)
 
-app.listen(port, async () => {
-    console.log(`server started at ${port}`)
+app.listen(PORT, "0.0.0.0", async () => {
+    console.log(`server started at ${PORT}`)
     await connectDB();
 })

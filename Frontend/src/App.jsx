@@ -16,7 +16,6 @@ import useGetShopByCity from './hookes/useGetShopByCity'
 import useItemByCity from './hookes/useItemByCity'
 import MyOrder from './components/MyOrder'
 import OwnerOrders from './components/OwnerOrders'
-export const serverUrl = "http://localhost:8000"
 
 
 function App() {

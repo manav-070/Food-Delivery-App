@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { increaseQuantity, decreaseQuantity } from '../redux/userSlice';
 import { setOrders } from '../redux/orderSlice';
 import axios from 'axios';
-import { serverUrl } from '../App';
+import { serverUrl } from '../config';
 import { FaArrowLeft, FaXmark, FaCheck, FaLocationDot, FaStar } from 'react-icons/fa6';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -15,7 +15,7 @@ const MyOrder = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     
-    const { cartItems = [], userData = null } = useSelector(state => state.user);
+    const { cartItems = [] } = useSelector(state => state.user);
     const { orders = [] } = useSelector(state => state.order);
 
     const [activeTab, setActiveTab] = useState(cartItems.length > 0 ? 'cart' : 'history');

@@ -2,13 +2,11 @@ import axios from 'axios';
 import React, { useState } from 'react'
 import { IoIosArrowBack } from "react-icons/io";
 import { useNavigate } from 'react-router-dom';
-import { serverUrl } from '../App';
+import { serverUrl } from '../config';
 
 const ForgetPass = () => {
     const [steps, setSteps] = useState(1);
     const [email, setEmail] = useState('')
-    const bgColor = "#fff9f6";
-    const borderColor = "#ddd";
     const navigate = useNavigate();
     const [otp, setOtp] = useState("");
     const [newpass, setNewpass] = useState("")

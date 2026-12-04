@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { useEffect } from 'react'
-import { serverUrl } from '../App'
+import { serverUrl } from '../config'
 import { useDispatch, useSelector } from 'react-redux'
 import { setShopInMyCity } from '../redux/userSlice'
 
@@ -27,7 +27,7 @@ function useGetShopByCity() {
 
         const fetchShop = async () => {
             try {
-                const result = await axios.get(`${serverUrl}/api/shop/get-shop-city/${city}`, { withCredentials: true })
+                const result = await axios.get(`${serverUrl}/api/shop/get-shop-city/${encodeURIComponent(city)}`, { withCredentials: true })
                 dispatch(setShopInMyCity(result.data))
             } catch (error) {
                 const statusCode = error?.response?.status

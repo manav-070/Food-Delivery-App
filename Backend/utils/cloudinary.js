@@ -6,7 +6,7 @@ const cleanEnvValue = (value) => (value || '').replace(/['"]/g, '').trim()
 let isCloudinaryDisabled = false
 
 const uploadOnCloudnary = async (file) => {
-    const fallbackUrl = `http://localhost:${process.env.PORT || 5000}/public/${path.basename(file)}`
+    const fallbackUrl = `http://localhost:${process.env.PORT || 8000}/public/${path.basename(file)}`
 
     if (isCloudinaryDisabled) {
         return fallbackUrl
@@ -43,9 +43,6 @@ const uploadOnCloudnary = async (file) => {
             } else {
                 console.log(error)
             }
-        if (fs.existsSync(file)) {
-            fs.unlinkSync(file);
-        }
          return fallbackUrl;
     }
 } 

@@ -19,7 +19,7 @@ const userSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        anum: ['user', 'owner', 'deliveryBoy'],
+        enum: ['user', 'owner', 'deliveryBoy'],
         required: true
     },
     resetotp : {

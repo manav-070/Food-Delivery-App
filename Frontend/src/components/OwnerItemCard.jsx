@@ -5,7 +5,7 @@ import { GoTrash } from "react-icons/go";
 import { FaStar } from 'react-icons/fa6';
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios';
-import { serverUrl } from '../App';
+import { serverUrl } from '../config';
 import { useDispatch, useSelector } from 'react-redux';
 import { setShopData } from '../redux/ownerSlice';
 import { useState } from 'react';

@@ -3,14 +3,19 @@ import Order from '../models/order.model.js';
 import Shop from '../models/shop.model.js';
 import Item from '../models/item.model.js';
 import dotenv from 'dotenv';
-dotenv.config();
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const MONGODB_URL = process.env.MONGODB_URL || "mongodb+srv://manavdungrani7_db_user:manav123@cluster0.qvpyo5o.mongodb.net/foodDB";
+dotenv.config({ path: resolve(dirname(fileURLToPath(import.meta.url)), '../.env') });
 
 async function checkOrders() {
     try {
+        if (!process.env.MONGODB_URL) {
+            throw new Error('MONGODB_URL is missing. Configure Backend/.env before running this script.');
+        }
+
         console.log("Connecting to database...");
-        await mongoose.connect(MONGODB_URL);
+        await mongoose.connect(process.env.MONGODB_URL);
         console.log("Connected successfully!");
 
         console.log("Fetching last 5 orders...");
@@ -39,9 +44,12 @@ async function checkOrders() {
         }
     } catch (err) {
         console.error("Error checking database:", err);
+        process.exitCode = 1;
     } finally {
-        await mongoose.disconnect();
-        console.log("Disconnected from database.");
+        if (mongoose.connection.readyState !== 0) {
+            await mongoose.disconnect();
+            console.log("Disconnected from database.");
+        }
     }
 }
 

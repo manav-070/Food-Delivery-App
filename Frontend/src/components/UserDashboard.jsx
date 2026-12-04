@@ -120,8 +120,18 @@ function UserDashboard() {
       <div className="w-full max-w-6xl flex flex-col gap-6 items-start px-4 pt-12">
         <div className="flex justify-between items-end w-full">
           <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-gray-900">Best Shops in {city}</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight text-gray-900">
+              {city ? `Best Shops in ${city}` : 'Finding shops near you...'}
+            </h1>
             <p className="text-sm text-gray-500 mt-1">Order from the finest rated restaurants in your area</p>
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[10px] text-gray-400 hover:underline"
+            >
+              Location data © OpenStreetMap contributors
+            </a>
           </div>
           {selectedShop && (
             <button
@@ -160,7 +170,9 @@ function UserDashboard() {
             </div>
           ) : (
             <div className="w-full p-8 bg-gray-50 border border-gray-100 rounded-2xl text-center">
-              <p className="text-gray-500 font-medium">No shops found in {city || 'your area'}.</p>
+              <p className="text-gray-500 font-medium">
+                {city ? `No shops found in ${city}.` : 'Finding your city to show nearby shops...'}
+              </p>
             </div>
           )}
         </div>
@@ -175,7 +187,7 @@ function UserDashboard() {
 
         {filteredFoodItems.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 w-full justify-items-center">
-            {filteredFoodItems.map((item, index) => (
+            {filteredFoodItems.map((item) => (
               <div key={item._id} id={`food-item-${item._id}`} className="transition-all duration-500 w-full flex justify-center">
                 <FoodCad data={item} />
               </div>

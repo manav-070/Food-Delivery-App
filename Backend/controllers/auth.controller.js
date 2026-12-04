@@ -3,6 +3,19 @@ import bcrypt from 'bcryptjs'
 import getToken from "../utils/token.js";
 import { sendOtpMail } from "../utils/mail.js";
 
+const isProduction = process.env.NODE_ENV === 'production'
+const authCookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'strict',
+    maxAge: 7 * 24 * 60 * 60 * 1000
+}
+const clearAuthCookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'strict'
+}
+
 export const signup = async (req, res) => {
     try {
         const { fullName, email, password, mobile, role } = req.body;
@@ -28,12 +41,7 @@ export const signup = async (req, res) => {
         })
 
         const token = await getToken(user._id);
-        res.cookie("token", token, {
-            secure: false,
-            sameSite: 'strict',
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-            httpOnly: true,
-        })
+        res.cookie("token", token, authCookieOptions)
 
         return res.status(200).json(user);
 
@@ -61,12 +69,7 @@ export const signin = async (req, res) => {
         }
 
         const token = await getToken(user._id);
-        res.cookie("token", token, {
-            secure: false,
-            sameSite: 'strict',
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-            httpOnly: true,
-        })
+        res.cookie("token", token, authCookieOptions)
 
         return res.status(200).json(user);
 
@@ -79,7 +82,7 @@ export const signin = async (req, res) => {
 export const signout = async (req, res) => {
 
     try {
-        res.clearCookie("token");
+        res.clearCookie("token", clearAuthCookieOptions);
         return res.status(200).json({ message: "logout succesfully." })
     } catch (error) {
         return res.status(400).json(`sign out error ${error}`)
@@ -170,12 +173,7 @@ export const googleAuth = async (req, res) => {
         }
 
         const token = await getToken(user._id);
-        res.cookie("token", token, {
-            secure: false,
-            sameSite: 'strict',
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-            httpOnly: true,
-        })
+        res.cookie("token", token, authCookieOptions)
 
         return res.status(200).json(user);
     } catch (error) {

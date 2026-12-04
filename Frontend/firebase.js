@@ -17,8 +17,7 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app)
+const auth = firebaseConfig.apiKey ? getAuth(initializeApp(firebaseConfig)) : null
 // const analytics = getAnalytics(app);
 
-export {app,auth}
+export {auth}
