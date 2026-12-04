@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { serverUrl } from '../config'
 import { setCity, setLocationStatus } from '../redux/userSlice'
@@ -9,8 +9,13 @@ function useGetCity() {
     const userData = useSelector(state => state.user.userData)
     const role = userData?.role?.toLowerCase()
     const userId = userData?._id
+    const locationRetryCount = useSelector(state => state.user.locationRetryCount)
+    const lastRetryCount = useRef(locationRetryCount)
 
     useEffect(() => {
+        const explicitRetry = locationRetryCount > lastRetryCount.current
+        lastRetryCount.current = locationRetryCount
+
         if (role !== 'user') {
             dispatch(setLocationStatus('idle'))
             return
@@ -38,7 +43,8 @@ function useGetCity() {
             try {
                 const result = await axios.post(`${serverUrl}/api/user/reverse-geocode`, {
                     latitude: coords.latitude,
-                    longitude: coords.longitude
+                    longitude: coords.longitude,
+                    retry: explicitRetry
                 }, { withCredentials: true })
                 const city = typeof result.data?.city === 'string' ? result.data.city.trim() : ''
 
@@ -64,7 +70,7 @@ function useGetCity() {
         return () => {
             isActive = false
         }
-    }, [dispatch, role, userId])
+    }, [dispatch, role, userId, locationRetryCount])
 }
 
 export default useGetCity

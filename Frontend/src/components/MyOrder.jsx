@@ -110,35 +110,37 @@ const MyOrder = () => {
 
         const fetchCoords = async () => {
             setLoadingMap(true);
+            setMapCoords(null);
+            setShopCoords(null);
             try {
                 // 1. Geocode customer address
                 const userQuery = `${currentOrder.address}, ${currentOrder.city}, ${currentOrder.state}`;
-                const userRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(userQuery)}&limit=1`);
-                const userData = await userRes.json();
-                let userLatLon = [20.5937, 78.9629];
-                if (userData && userData.length > 0) {
-                    userLatLon = [parseFloat(userData[0].lat), parseFloat(userData[0].lon)];
-                }
+                const userRes = await axios.post(`${serverUrl}/api/user/geocode`, {
+                    query: userQuery
+                }, { withCredentials: true });
+                const userCoordinates = userRes.data?.coordinates;
+                const userLatLon = Array.isArray(userCoordinates) ? userCoordinates : null;
                 setMapCoords(userLatLon);
 
                 // 2. Geocode shop address
                 const shopAddress = currentOrder.shop?.address || currentOrder.items?.[0]?.shop?.address;
                 if (shopAddress) {
                     const shopQuery = `${shopAddress}, ${currentOrder.city}, ${currentOrder.state}`;
-                    const shopRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(shopQuery)}&limit=1`);
-                    const shopData = await shopRes.json();
-                    if (shopData && shopData.length > 0) {
-                        setShopCoords([parseFloat(shopData[0].lat), parseFloat(shopData[0].lon)]);
+                    const shopRes = await axios.post(`${serverUrl}/api/user/geocode`, {
+                        query: shopQuery
+                    }, { withCredentials: true });
+                    if (Array.isArray(shopRes.data?.coordinates)) {
+                        setShopCoords(shopRes.data.coordinates);
                     } else {
-                        setShopCoords([userLatLon[0] + 0.005, userLatLon[1] - 0.005]);
+                        setShopCoords(null);
                     }
                 } else {
-                    setShopCoords([userLatLon[0] + 0.005, userLatLon[1] - 0.005]);
+                    setShopCoords(null);
                 }
             } catch (err) {
                 console.error("Geocoding error:", err);
-                setMapCoords([20.5937, 78.9629]);
-                setShopCoords([20.5987, 78.9579]);
+                setMapCoords(null);
+                setShopCoords(null);
             } finally {
                 setLoadingMap(false);
             }
@@ -727,6 +729,11 @@ const MyOrder = () => {
                                         {loadingMap && (
                                             <div className="absolute z-10 text-gray-500 font-semibold text-xs animate-pulse">
                                                 Geocoding address details...
+                                            </div>
+                                        )}
+                                        {!loadingMap && (!mapCoords || !shopCoords) && (
+                                            <div className="absolute z-10 px-4 text-center text-sm text-gray-500">
+                                                Map locations are unavailable for this address.
                                             </div>
                                         )}
                                         <div 

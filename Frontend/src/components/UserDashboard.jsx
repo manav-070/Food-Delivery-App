@@ -3,10 +3,12 @@ import Nav from './Nav'
 import CategoryCard from './CategoryCard'
 import { categories } from '../category'
 import { FaArrowCircleLeft, FaArrowCircleRight } from "react-icons/fa";
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import FoodCad from './FoodCad';
+import { retryLocationLookup, setCity, setLocationStatus } from '../redux/userSlice';
 
 function UserDashboard() {
+  const dispatch = useDispatch()
   const { city, locationStatus, shopInMyCity, itemInMyCity } = useSelector(state => state.user)
   const categoriesRowRef = useRef(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
@@ -14,6 +16,7 @@ function UserDashboard() {
   const [selectedCategory, setSelectedCategory] = useState("All")
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedShop, setSelectedShop] = useState(null)
+  const [manualCity, setManualCity] = useState('')
 
   const foodItems = Array.isArray(itemInMyCity) ? itemInMyCity : []
 
@@ -72,6 +75,15 @@ function UserDashboard() {
       left: direction === 'left' ? -300 : 300,
       behavior: 'smooth'
     })
+  }
+
+  const handleManualCitySubmit = (event) => {
+    event.preventDefault()
+    const selectedCity = manualCity.trim()
+    if (!selectedCity) return
+
+    dispatch(setCity(selectedCity))
+    dispatch(setLocationStatus('manual'))
   }
 
   return (
@@ -174,13 +186,43 @@ function UserDashboard() {
             </div>
           ) : (
             <div className="w-full p-8 bg-gray-50 border border-gray-100 rounded-2xl text-center">
-              <p className="text-gray-500 font-medium">
+              <div className="text-gray-500 font-medium">
                 {city
-                  ? `No shops found in ${city}.`
+                  ? <p>{`No shops found in ${city}.`}</p>
                   : locationStatus === 'error'
-                    ? 'Could not determine your city. Refresh to try again.'
-                    : 'Finding your city to show nearby shops...'}
-              </p>
+                    ? (
+                      <>
+                        <p>Could not determine your city automatically. Choose a city or retry location access.</p>
+                        <form className="mt-4 flex flex-wrap justify-center gap-2" onSubmit={handleManualCitySubmit}>
+                          <label className="sr-only" htmlFor="manual-city">City</label>
+                          <input
+                            id="manual-city"
+                            type="text"
+                            value={manualCity}
+                            onChange={event => setManualCity(event.target.value)}
+                            maxLength={80}
+                            required
+                            placeholder="Enter your city"
+                            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+                          />
+                          <button
+                            type="submit"
+                            className="rounded-lg bg-[#ff4d2d] px-4 py-2 text-sm font-bold text-white"
+                          >
+                            Use city
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => dispatch(retryLocationLookup())}
+                            className="rounded-lg border border-orange-200 bg-white px-4 py-2 text-sm font-bold text-[#ff4d2d]"
+                          >
+                            Retry location
+                          </button>
+                        </form>
+                      </>
+                    )
+                    : <p>Finding your city to show nearby shops...</p>}
+              </div>
             </div>
           )}
         </div>

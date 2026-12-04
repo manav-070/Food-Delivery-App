@@ -51,13 +51,14 @@ const CheckOut = () => {
         // Reverse geocoding using Nominatim
         setGeocoding(true);
         try {
-            const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&addressdetails=1`, {
-                headers: {
-                    'Accept-Language': 'en'
-                }
+            const response = await axios.post(`${serverUrl}/api/user/reverse-geocode`, {
+                latitude: lat,
+                longitude: lng
+            }, {
+                withCredentials: true
             });
-            const data = await response.json();
-            if (data && data.address) {
+            const data = response.data;
+            if (data?.address) {
                 const addr = data.address;
                 // Build street address from road, neighborhood, suburb, etc.
                 const streetParts = [
