@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 import FoodCad from './FoodCad';
 
 function UserDashboard() {
-  const { city, shopInMyCity, itemInMyCity } = useSelector(state => state.user)
+  const { city, locationStatus, shopInMyCity, itemInMyCity } = useSelector(state => state.user)
   const categoriesRowRef = useRef(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
   const [canScrollRight, setCanScrollRight] = useState(true)
@@ -121,7 +121,11 @@ function UserDashboard() {
         <div className="flex justify-between items-end w-full">
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight text-gray-900">
-              {city ? `Best Shops in ${city}` : 'Finding shops near you...'}
+              {city
+                ? `Best Shops in ${city}`
+                : locationStatus === 'error'
+                  ? 'Location unavailable'
+                  : 'Finding shops near you...'}
             </h1>
             <p className="text-sm text-gray-500 mt-1">Order from the finest rated restaurants in your area</p>
             <a
@@ -171,7 +175,11 @@ function UserDashboard() {
           ) : (
             <div className="w-full p-8 bg-gray-50 border border-gray-100 rounded-2xl text-center">
               <p className="text-gray-500 font-medium">
-                {city ? `No shops found in ${city}.` : 'Finding your city to show nearby shops...'}
+                {city
+                  ? `No shops found in ${city}.`
+                  : locationStatus === 'error'
+                    ? 'Could not determine your city. Refresh to try again.'
+                    : 'Finding your city to show nearby shops...'}
               </p>
             </div>
           )}

@@ -5,6 +5,7 @@ const userSlice = createSlice({
     initialState: {
         userData: null,
         city: null,
+        locationStatus: 'idle',
         shopInMyCity: null,
         itemInMyCity: null,
         cartItems : []
@@ -15,6 +16,9 @@ const userSlice = createSlice({
         },
         setCity: (state, action) => {
             state.city = action.payload
+        },
+        setLocationStatus: (state, action) => {
+            state.locationStatus = action.payload
         },
         setShopInMyCity: (state, action) => {
             state.shopInMyCity = action.payload
@@ -70,6 +74,6 @@ const userSlice = createSlice({
     }
 })
 
-export const { setUserData, setCity, setShopInMyCity, setItemInMyCity, addItem, increaseQuantity, decreaseQuantity, updateCartQuantity, removeItem, clearCart } = userSlice.actions
+export const { setUserData, setCity, setLocationStatus, setShopInMyCity, setItemInMyCity, addItem, increaseQuantity, decreaseQuantity, updateCartQuantity, removeItem, clearCart } = userSlice.actions
 
 export default userSlice.reducer;
